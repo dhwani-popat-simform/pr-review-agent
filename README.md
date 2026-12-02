@@ -20,13 +20,13 @@ Requires [Claude Code](https://claude.com/claude-code) and Node ≥ 22. There ar
 - Cloud: Repository or Workspace settings → Access tokens. Scope: *Pull requests: Read*, plus *Write* only if you will use `--post`.
 - Data Center: Personal settings → HTTP access tokens, with the equivalent read (and optionally comment) permission.
 
-**3. Configure, once**
+**3. Configure your Bitbucket credentials, once** (see [Configuring credentials](#configuring-credentials))
 
 ```
 /pr-review-agent:setup
 ```
 
-It checks your configuration and, if anything is missing, tells you to run an interactive `config init` with `!`. That asks for workspace, repo and token (the token prompt is hidden) and saves them to a `.env` in the plugin's data directory with owner-only permissions. Nothing is sent to or stored in this repo.
+It checks your configuration and, if anything is missing, prints the exact commands to run for your machine.
 
 **4. Review a PR**
 
@@ -37,6 +37,61 @@ It checks your configuration and, if anything is missing, tells you to run an in
 ```
 
 The first review of a repo builds its Context Bank, which takes longer. Later reviews reuse and incrementally refresh it.
+
+## Configuring credentials
+
+You need five values: workspace (Data Center: project key), repository slug, token, and for Data Center the base URL; for Atlassian API tokens or app passwords also your username/email. Pick **one** of the two methods. Credentials are never stored in this repo.
+
+### Method A: environment variables (simplest)
+
+Export them in the shell you start Claude Code from, or add them to `~/.bashrc` / `~/.zshrc`, then restart Claude Code.
+
+Bitbucket Cloud, repository or workspace access token:
+
+```bash
+export BITBUCKET_WORKSPACE=my-workspace
+export BITBUCKET_REPO=my-repo
+export BITBUCKET_TOKEN=<access token>
+```
+
+Bitbucket Cloud, Atlassian API token or app password (basic auth): add your account email.
+
+```bash
+export BITBUCKET_USER=you@example.com
+```
+
+Bitbucket Data Center: workspace is the project key.
+
+```bash
+export BITBUCKET_FLAVOR=datacenter
+export BITBUCKET_BASE_URL=https://bitbucket.example.com
+export BITBUCKET_WORKSPACE=PROJ
+export BITBUCKET_REPO=my-repo
+export BITBUCKET_TOKEN=<HTTP access token>
+```
+
+### Method B: guided `.env` file
+
+1. In Claude Code, run `/pr-review-agent:setup`. If you aren't configured yet, it prints a command of this shape with your real paths filled in:
+
+   ```
+   PRRA_HOME="<plugin data dir>" node "<plugin dir>/src/orchestration/cli.js" config init
+   ```
+
+2. Copy that command and run it **in a separate terminal**, from inside a clone of the repo you want to review (workspace and repo are pre-filled from its git remote). It asks for flavor, base URL (Data Center only), workspace, repo slug, username (blank for an access token) and the token (hidden). It writes `.env` into the plugin data directory with owner-only permissions (`600`).
+3. Back in Claude Code, run `/pr-review-agent:setup` again. It re-checks and reports success.
+
+Rerunning `config init` later keeps existing values (press Enter) and lets you change any of them, for example to rotate the token.
+
+### Verify
+
+```
+/pr-review-agent:setup 123
+```
+
+Pass a PR id you can access. It checks the configuration and confirms the token can read that PR. Without an id it only checks that the settings are present.
+
+Variables set in your shell override the `.env` file. To use several repositories, change `BITBUCKET_REPO` (and workspace) before starting Claude Code, or rerun `config init`.
 
 ## What you get from a review
 
@@ -56,7 +111,7 @@ Each user builds their own Context Bank; none is shipped with the plugin (apart 
 
 ## Configuration
 
-Credentials come from the environment or from the `.env` above. Variables already set in your shell take precedence over `.env`.
+All variables (see [Configuring credentials](#configuring-credentials)):
 
 | Variable | Meaning |
 |---|---|

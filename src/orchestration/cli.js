@@ -97,13 +97,13 @@ const commands = {
     }
     const missing = validateSettings(v);
     if (missing.length) {
-      throw new UsageError(`Missing: ${missing.join(', ')}. Run interactively (\`! node src/orchestration/cli.js config init\`) or pass --workspace/--repo [--flavor --base-url --user] and set BITBUCKET_TOKEN in the environment for --yes.`);
+      throw new UsageError(`Missing: ${missing.join(', ')}. Run /pr-review-agent:setup (plugin), run 'config init' interactively in a terminal, or pass --workspace/--repo [--flavor --base-url --user] and set BITBUCKET_TOKEN in the environment for --yes.`);
     }
     if (v.BITBUCKET_FLAVOR === 'cloud') v.BITBUCKET_BASE_URL = '';
     writeEnvFile(envFile, v);
     return {
       ok: true, envFile, written: Object.keys(v).filter((k) => v[k]), auth: v.BITBUCKET_USER ? 'basic' : 'bearer',
-      next: 'Run: node src/orchestration/cli.js config check --ping <PR_ID>  (verifies the token can read that PR)',
+      next: 'Verify with: config check --ping <PR_ID>  (confirms the token can read that PR)',
     };
   },
 
@@ -112,7 +112,7 @@ const commands = {
     if (!c.mockDir) {
       let cfg;
       try { cfg = loadConfig(c.env); } catch (e) {
-        if (e instanceof ConfigError) throw new UsageError(`${e.message}. Run \`node src/orchestration/cli.js config init\` to set them up.`);
+        if (e instanceof ConfigError) throw new UsageError(`${e.message}. Run /pr-review-agent:setup (plugin) or 'config init' to set them up, or export the BITBUCKET_* variables in your shell.`);
         throw e;
       }
       Object.assign(out, { flavor: cfg.flavor, baseUrl: cfg.baseUrl, workspace: cfg.workspace, repo: cfg.repoSlug, auth: cfg.auth.type });

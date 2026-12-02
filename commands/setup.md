@@ -1,13 +1,20 @@
 ---
-description: First-time setup for the Bitbucket PR review plugin (workspace, repo, token). Usage: /pr-review-agent:setup
+description: First-time setup for the Bitbucket PR review plugin (workspace, repo, token). Usage: /pr-review-agent:setup [PR_ID]
+argument-hint: [PR_ID]
 allowed-tools: Bash(PRRA_HOME=*)
 ---
-Do not ask the user for the token in chat and never print it. Steps:
+Arguments: `$ARGUMENTS` (optional PR id used to verify the token). Never ask for the token in chat and never print it or read `.env`.
 
-1. Run `PRRA_HOME="${CLAUDE_PLUGIN_DATA}" node "${CLAUDE_PLUGIN_ROOT}/src/orchestration/cli.js" config check`. If it succeeds, say setup is already complete and stop.
-2. Otherwise tell the user to run this themselves, exactly as written (the `!` runs it in this session and the token prompt is hidden). It guesses workspace/repo from the git remote of the current directory:
+Plugin data dir (state and `.env` live here): `${CLAUDE_PLUGIN_DATA}`
+CLI: `PRRA_HOME="${CLAUDE_PLUGIN_DATA}" node "${CLAUDE_PLUGIN_ROOT}/src/orchestration/cli.js"`
 
-   `! PRRA_HOME="${CLAUDE_PLUGIN_DATA}" node "${CLAUDE_PLUGIN_ROOT}/src/orchestration/cli.js" config init`
+1. Run `<CLI> config check` (add `--ping <PR_ID>` if an id was given). If it passes, report the workspace/repo/auth shown and stop.
+2. If it fails, give the user these two options with the real paths filled in, exactly as below, and wait:
 
-   Token to paste when asked: Bitbucket Cloud → Repository/Workspace settings → Access tokens (scopes: Pull requests: Read, plus Write only if they will use `--post`); Data Center → Personal settings → HTTP access tokens.
-3. After they confirm, run run `config check` again and report pass/fail.
+   **A. In a separate terminal (recommended; hidden token prompt)** — run from inside a clone of the repo you want to review so workspace/repo are pre-filled:
+   `PRRA_HOME="${CLAUDE_PLUGIN_DATA}" node "${CLAUDE_PLUGIN_ROOT}/src/orchestration/cli.js" config init`
+   It asks: flavor (cloud|datacenter), base URL (Data Center only), workspace / project key, repo slug, username/email (blank for an access token), and the token (hidden).
+
+   **B. Environment variables** — export these in the shell you start Claude Code from (or in `~/.bashrc`/`~/.zshrc`), then restart Claude Code: `BITBUCKET_WORKSPACE`, `BITBUCKET_REPO`, `BITBUCKET_TOKEN`; Data Center also `BITBUCKET_FLAVOR=datacenter` and `BITBUCKET_BASE_URL`; Atlassian API tokens/app passwords also `BITBUCKET_USER`.
+
+3. When the user says they are done, run step 1 again and report pass/fail. On failure, show the error (it names the missing variables) — never the token.
