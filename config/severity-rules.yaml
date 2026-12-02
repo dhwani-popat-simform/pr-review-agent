@@ -1,0 +1,17 @@
+# Consumed by review-engine / review-quality agent prompts (code enforces only the enum).
+P0:
+  meaning: Critical
+  when: Exploitable security hole (authz bypass, injection, secret leak), data loss/corruption, guaranteed crash of a core path in production.
+P1:
+  meaning: High
+  when: Likely bug on a common path, race/deadlock, missing authorization on a non-core path, serious perf regression (N+1 on hot path), broken API compatibility.
+P2:
+  meaning: Medium
+  when: Bug on uncommon path/edge case, resource leak with bounded impact, missing test for critical new logic, moderate coupling/architecture violation.
+P3:
+  meaning: Low
+  when: Minor robustness gap with small impact. Never use P3 for style.
+rules:
+  - Do not inflate; P0 requires a described exploit/failure scenario.
+  - Missing tests are at most P2 unless they cover security/money logic (then up to P1).
+  - Architecture findings are at most P2 unless they break a documented invariant.

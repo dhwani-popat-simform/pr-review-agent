@@ -1,0 +1,97 @@
+{
+  "repoId": "demo__pr-review-agent",
+  "remote": "https://example.invalid/demo/pr-review-agent.git",
+  "languages": [
+    "javascript"
+  ],
+  "frameworks": [],
+  "commit": null,
+  "onboardedAt": "2026-12-01T07:17:05.611Z",
+  "contextVersion": 1,
+  "modules": [
+    {
+      "name": "src-bitbucket",
+      "paths": [
+        "src/bitbucket"
+      ],
+      "doc": "modules/src-bitbucket/context.md",
+      "commit": "none",
+      "verifiedAt": "2026-12-01T07:20:00Z",
+      "status": "fresh"
+    },
+    {
+      "name": "src-review",
+      "paths": [
+        "src/review"
+      ],
+      "doc": "modules/src-review/context.md",
+      "commit": "none",
+      "verifiedAt": "2026-12-01T07:20:00Z",
+      "status": "fresh"
+    },
+    {
+      "name": "src-context",
+      "paths": [
+        "src/context"
+      ],
+      "doc": "modules/src-context/context.md",
+      "commit": "none",
+      "verifiedAt": "2026-12-01T07:20:00Z",
+      "status": "fresh"
+    },
+    {
+      "name": "src-orchestration",
+      "paths": [
+        "src/orchestration"
+      ],
+      "doc": "modules/src-orchestration/context.md",
+      "commit": "none",
+      "verifiedAt": "2026-12-01T07:20:00Z",
+      "status": "fresh"
+    }
+  ],
+  "moduleDeps": {
+    "src-orchestration": [
+      "src-bitbucket",
+      "src-review",
+      "src-context"
+    ],
+    "src-review": [
+      "src-context"
+    ],
+    "src-bitbucket": [],
+    "src-context": []
+  },
+  "docs": [
+    {
+      "file": "repository-profile.md",
+      "commit": "none",
+      "verifiedAt": "2026-12-01T07:20:00Z"
+    },
+    {
+      "file": "architecture.md",
+      "commit": "none",
+      "verifiedAt": "2026-12-01T07:20:00Z"
+    },
+    {
+      "file": "coding-standards.md",
+      "commit": "none",
+      "verifiedAt": "2026-12-01T07:20:00Z"
+    },
+    {
+      "file": "testing-strategy.md",
+      "commit": "none",
+      "verifiedAt": "2026-12-01T07:20:00Z"
+    },
+    {
+      "file": "dependency-map.md",
+      "commit": "none",
+      "verifiedAt": "2026-12-01T07:20:00Z"
+    },
+    {
+      "file": "api-contracts.md",
+      "commit": "none",
+      "verifiedAt": "2026-12-01T07:20:00Z"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+runs/
+node_modules/
+.env
+# Context banks are generated per user; only the demo example ships.
+context-bank/repositories/*
+!context-bank/repositories/demo__pr-review-agent/

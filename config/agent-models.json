@@ -1,0 +1,20 @@
+{
+  "_comment": "Logical tier -> Claude Code model alias. Aliases resolve to the newest model of that family available to the account.",
+  "tiers": { "opus": "opus", "sonnet": "sonnet", "haiku": "haiku" },
+  "agents": {
+    "architecture": { "default": "opus" },
+    "bitbucket-integration": { "default": "sonnet", "escalateTo": "opus" },
+    "review-engine": { "default": "sonnet", "escalateTo": "opus" },
+    "review-quality": { "default": "sonnet", "escalateTo": "opus" },
+    "repository-intelligence": { "default": "sonnet", "escalateTo": "opus" },
+    "context-retrieval": { "default": "haiku", "escalateTo": "sonnet" },
+    "testing": { "default": "sonnet", "escalateTo": "opus" },
+    "documentation": { "default": "haiku" }
+  },
+  "escalation": {
+    "criticalPathPatterns": ["auth", "security", "crypto", "payment", "billing", "permission", "migration", "secret", "token", "session"],
+    "maxChangedLinesForSonnet": 1500,
+    "opusVerifiesOnly": "P0/P1 SECURITY findings from the Sonnet pass"
+  },
+  "limits": { "contextBudgetChars": 12000, "maxInlineComments": 25, "diffChunkLines": 800 }
+}

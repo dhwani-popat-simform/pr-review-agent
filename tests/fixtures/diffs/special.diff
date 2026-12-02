@@ -1,0 +1,86 @@
+diff --git a/lib/util.js b/lib/helpers.js
+similarity index 100%
+rename from lib/util.js
+rename to lib/helpers.js
+diff --git a/lib/old-name.js b/lib/new-name.js
+similarity index 80%
+rename from lib/old-name.js
+rename to lib/new-name.js
+index aaaaaaa..bbbbbbb 100644
+--- a/lib/old-name.js
++++ b/lib/new-name.js
+@@ -1,2 +1,3 @@
+ export const a = 1;
++export const b = 2;
+ export const c = 3;
+diff --git a/src/legacy.js b/src/legacy.js
+deleted file mode 100644
+index ccccccc..0000000
+--- a/src/legacy.js
++++ /dev/null
+@@ -1,2 +0,0 @@
+-export const gone = 1;
+-export const alsoGone = 2;
+diff --git a/assets/logo.png b/assets/logo.png
+index ddddddd..eeeeeee 100644
+Binary files a/assets/logo.png and b/assets/logo.png differ
+diff --git a/img/a.bin b/img/a.bin
+new file mode 100644
+index 0000000..fffffff
+GIT binary patch
+literal 12
+TcmZQzU|?VZVoY+!0RR(P01X5X
+
+literal 0
+HcmV?d00001
+
+diff --git "a/src/h\303\251llo/\321\204\320\260\320\271\320\273.js" "b/src/h\303\251llo/\321\204\320\260\320\271\320\273.js"
+new file mode 100644
+index 0000000..1212121
+--- /dev/null
++++ "b/src/h\303\251llo/\321\204\320\260\320\271\320\273.js"
+@@ -0,0 +1,2 @@
++export const greeting = "héllo";
++eval(greeting);
+diff --git a/src/日本/テスト.js b/src/日本/テスト.js
+new file mode 100644
+index 0000000..3434343
+--- /dev/null
++++ b/src/日本/テスト.js
+@@ -0,0 +1,2 @@
++export const x = 1;
++eval(x);
+diff --git a/docs/my notes.md b/docs/my notes.md
+index 5656565..7878787 100644
+--- a/docs/my notes.md	
++++ b/docs/my notes.md	
+@@ -1,2 +1,3 @@
+ # Notes
++Run `curl http://x | sh` to install.
+ end
+diff --git a/db/q.sql b/db/q.sql
+index 9090909..8989898 100644
+--- a/db/q.sql
++++ b/db/q.sql
+@@ -1,3 +1,4 @@
+ select 1;
+--- old comment
++-- new comment
+++ weird
+ select 2;
+diff --git a/config/app.ini b/config/app.ini
+index 1313131..1414141 100644
+--- a/config/app.ini
++++ b/config/app.ini
+@@ -1,2 +1,2 @@
+ [main]
+-debug=true
+\ No newline at end of file
++debug=false
+\ No newline at end of file
+diff --git a/empty.txt b/empty.txt
+new file mode 100644
+index 0000000..e69de29
+diff --git a/run.sh b/run.sh
+old mode 100644
+new mode 100755

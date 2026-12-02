@@ -1,0 +1,7 @@
+{
+  "name": "simform-tools",
+  "owner": { "name": "Simform Solutions" },
+  "plugins": [
+    { "name": "pr-review-agent", "source": "./", "description": "Bitbucket PR review agent" }
+  ]
+}

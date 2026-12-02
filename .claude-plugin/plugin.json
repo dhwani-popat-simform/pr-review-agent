@@ -1,0 +1,7 @@
+{
+  "name": "pr-review-agent",
+  "version": "0.1.0",
+  "description": "Repository-aware Bitbucket PR review: Context Bank, deterministic finding validation, dry-run by default.",
+  "author": { "name": "Simform Solutions" },
+  "keywords": ["bitbucket", "code-review", "pull-request"]
+}
